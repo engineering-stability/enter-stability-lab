@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance Visualization</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        canvas {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="balanceCanvas" width="600" height="600"></canvas>
+    <script>
+        const canvas = document.getElementById('balanceCanvas');
+        const ctx = canvas.getContext('2d');
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = 200;
+        
+        function drawCircle() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+            ctx.strokeStyle = 'gray';
+            ctx.stroke();
+        }
+        
+        function drawSineWave() {
+            ctx.beginPath();
+            ctx.strokeStyle = 'blue';
+            const amplitude = 150;
+            for (let angle = 0; angle <= 360; angle += 1) {
+                const radians = angle * (Math.PI / 180);
+                const x = centerX + radius * Math.cos(radians);
+                const y = centerY + (amplitude * Math.sin(radians)) - (radius * (angle / 360));
+                ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+        }
+        
+        function drawVisualization() {
+            drawCircle();
+            drawSineWave();
+        }
+        
+        drawVisualization();
+    </script>
+</body>
+</html>
